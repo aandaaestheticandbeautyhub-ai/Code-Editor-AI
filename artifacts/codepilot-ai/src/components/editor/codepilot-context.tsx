@@ -71,7 +71,7 @@ export const CodePilotProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     return saved ? JSON.parse(saved) : false;
   });
 
-  const [projectName, setProjectName] = useState('CodePilot Project');
+  const [projectName, setProjectName] = useState('Pointer.Dev Project');
 
   useEffect(() => {
     localStorage.setItem('codepilot:files', JSON.stringify(files));

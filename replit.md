@@ -2,7 +2,7 @@
 
 ## Overview
 
-CodePilot AI — a beginner-friendly AI-powered web code editor (Monaco + AI chat) running in a pnpm workspace monorepo using TypeScript.
+Pointer.Dev — a beginner-friendly AI-powered web code editor (Monaco + AI chat) running in a pnpm workspace monorepo using TypeScript. Auth via Clerk (Google + email). PostgreSQL tracks signups and AI usage. Hidden admin panel at `/admin-x7k9-panel` (Basic-auth, server-side credentials in `ADMIN_USERNAME`/`ADMIN_PASSWORD` env vars, defaults: `Azan` / `Pak17350`).
 
 ## Artifacts
 
@@ -24,10 +24,19 @@ CodePilot AI — a beginner-friendly AI-powered web code editor (Monaco + AI cha
 
 ## API endpoints (under `/api`)
 
+All `/ai/*` endpoints require a signed-in Clerk session.
+
 - `POST /ai/fix` — fix code, returns `{ fixedCode, explanation }`
 - `POST /ai/explain` — explain code, supports `beginnerMode`
 - `POST /ai/chat` — general chat, accepts `messages[]` and optional code context
 - `POST /ai/generate-project` — generate a multi-file project from a prompt
+- `POST /admin/login` — Basic-auth check for admin credentials
+- `GET /admin/stats` — Basic-auth, returns user/usage statistics
+
+## Database
+
+- `users` — signups (clerk_user_id, email, name, created_at, last_seen_at)
+- `ai_request_logs` — one row per AI request (clerk_user_id, request_type, created_at)
 
 ## Key Commands
 

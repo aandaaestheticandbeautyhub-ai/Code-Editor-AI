@@ -10,13 +10,18 @@ import {
   ChatWithAiResponse,
   GenerateProjectResponse,
 } from "@workspace/api-zod";
+import { requireAuth, type AuthedRequest } from "../../middlewares/auth";
+import { logAiRequest } from "../../lib/db";
 
 const router: IRouter = Router();
+
+router.use("/ai", requireAuth);
 
 const MODEL = "gpt-5.4";
 const MAX_TOKENS = 8192;
 
-router.post("/ai/fix", async (req, res): Promise<void> => {
+router.post("/ai/fix", async (req: AuthedRequest, res): Promise<void> => {
+  if (req.clerkUserId) await logAiRequest(req.clerkUserId, "fix");
   const parsed = FixCodeBody.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: parsed.error.message });
@@ -59,7 +64,8 @@ router.post("/ai/fix", async (req, res): Promise<void> => {
   }
 });
 
-router.post("/ai/explain", async (req, res): Promise<void> => {
+router.post("/ai/explain", async (req: AuthedRequest, res): Promise<void> => {
+  if (req.clerkUserId) await logAiRequest(req.clerkUserId, "explain");
   const parsed = ExplainCodeBody.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: parsed.error.message });
@@ -97,7 +103,8 @@ router.post("/ai/explain", async (req, res): Promise<void> => {
   }
 });
 
-router.post("/ai/chat", async (req, res): Promise<void> => {
+router.post("/ai/chat", async (req: AuthedRequest, res): Promise<void> => {
+  if (req.clerkUserId) await logAiRequest(req.clerkUserId, "chat");
   const parsed = ChatWithAiBody.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: parsed.error.message });
@@ -136,7 +143,8 @@ router.post("/ai/chat", async (req, res): Promise<void> => {
   }
 });
 
-router.post("/ai/generate-project", async (req, res): Promise<void> => {
+router.post("/ai/generate-project", async (req: AuthedRequest, res): Promise<void> => {
+  if (req.clerkUserId) await logAiRequest(req.clerkUserId, "generate-project");
   const parsed = GenerateProjectBody.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: parsed.error.message });

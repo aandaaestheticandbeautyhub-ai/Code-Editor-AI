@@ -7,12 +7,12 @@ export const STARTER_FILES = [
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hello CodePilot</title>
+  <title>Hello Pointer.Dev</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div id="app">
-    <h1>Welcome to CodePilot AI</h1>
+    <h1>Welcome to Pointer.Dev</h1>
     <p>Your personal AI coding partner.</p>
     <button id="action-btn">Click me</button>
   </div>
@@ -62,13 +62,13 @@ button:hover {
     language: "javascript",
     content: `document.getElementById('action-btn').addEventListener('click', () => {
   console.log('Button clicked!');
-  alert('Hello from CodePilot AI!');
+  alert('Hello from Pointer.Dev!');
 });`
   },
   {
     path: "README.md",
     language: "markdown",
-    content: `# Welcome to CodePilot AI
+    content: `# Welcome to Pointer.Dev
 
 This is a modern, futuristic web-based code editor with a built-in AI assistant.
 Feel free to ask the assistant to generate code, explain snippets, or fix bugs!
