@@ -1,0 +1,14 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "5sribBqWolj5ex585DSTW"
+uri = "file://exports/pointer-dev-production.zip"
+type = "unspecified"
+title = "Pointer.Dev — Production Bundle (.zip)"
+
+[[outputs]]
+id = "a3ax7hGrvfg4RaSYGd8-f"
+uri = "file://exports/pointer-dev-production.tar.gz"
+type = "unspecified"
+title = "Pointer.Dev — Production Bundle (.tar.gz)"

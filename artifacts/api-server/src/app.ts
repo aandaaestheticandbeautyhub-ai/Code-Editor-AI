@@ -1,4 +1,7 @@
 import express, { type Express } from "express";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { existsSync } from "node:fs";
 import cors from "cors";
 import pinoHttp from "pino-http";
 import { clerkMiddleware } from "@clerk/express";
@@ -40,5 +43,17 @@ app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 app.use(clerkMiddleware());
 
 app.use("/api", router);
+
+// In production (standalone deployment), serve the built frontend from ./public
+const publicDir = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "public",
+);
+if (existsSync(publicDir)) {
+  app.use(express.static(publicDir));
+  app.get(/^(?!\/api|\/__clerk).*/, (_req, res) => {
+    res.sendFile(path.join(publicDir, "index.html"));
+  });
+}
 
 export default app;
