@@ -8,3 +8,68 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface ErrorResponse {
+  error: string;
+}
+
+export interface FixCodeRequest {
+  code: string;
+  language: string;
+  instruction?: string;
+}
+
+export interface FixCodeResult {
+  fixedCode: string;
+  explanation: string;
+}
+
+export interface ExplainCodeRequest {
+  code: string;
+  language: string;
+  beginnerMode?: boolean;
+}
+
+export interface ExplainCodeResult {
+  explanation: string;
+}
+
+export type ChatMessageRole =
+  (typeof ChatMessageRole)[keyof typeof ChatMessageRole];
+
+export const ChatMessageRole = {
+  user: "user",
+  assistant: "assistant",
+  system: "system",
+} as const;
+
+export interface ChatMessage {
+  role: ChatMessageRole;
+  content: string;
+}
+
+export interface ChatRequest {
+  messages: ChatMessage[];
+  code?: string;
+  language?: string;
+}
+
+export interface ChatResult {
+  reply: string;
+}
+
+export interface ProjectFile {
+  path: string;
+  content: string;
+  language: string;
+}
+
+export interface GenerateProjectRequest {
+  prompt: string;
+}
+
+export interface GenerateProjectResult {
+  name: string;
+  description: string;
+  files: ProjectFile[];
+}

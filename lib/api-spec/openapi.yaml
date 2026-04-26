@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: ai
+    description: AI assistant operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,106 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /ai/fix:
+    post:
+      operationId: fixCode
+      tags: [ai]
+      summary: Fix code
+      description: Send code to AI to be fixed and returns the corrected code with explanation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FixCodeRequest"
+      responses:
+        "200":
+          description: Fixed code
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FixCodeResult"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /ai/explain:
+    post:
+      operationId: explainCode
+      tags: [ai]
+      summary: Explain code
+      description: Returns a clear explanation of the provided code
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ExplainCodeRequest"
+      responses:
+        "200":
+          description: Explanation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExplainCodeResult"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /ai/chat:
+    post:
+      operationId: chatWithAi
+      tags: [ai]
+      summary: Chat with the AI assistant
+      description: General-purpose chat with optional code context
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChatRequest"
+      responses:
+        "200":
+          description: Chat reply
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatResult"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /ai/generate-project:
+    post:
+      operationId: generateProject
+      tags: [ai]
+      summary: Generate a project
+      description: Generates a multi-file project from a natural language prompt
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenerateProjectRequest"
+      responses:
+        "200":
+          description: Generated project
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenerateProjectResult"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +135,117 @@ components:
           type: string
       required:
         - status
-
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    FixCodeRequest:
+      type: object
+      properties:
+        code:
+          type: string
+        language:
+          type: string
+        instruction:
+          type: string
+      required:
+        - code
+        - language
+    FixCodeResult:
+      type: object
+      properties:
+        fixedCode:
+          type: string
+        explanation:
+          type: string
+      required:
+        - fixedCode
+        - explanation
+    ExplainCodeRequest:
+      type: object
+      properties:
+        code:
+          type: string
+        language:
+          type: string
+        beginnerMode:
+          type: boolean
+      required:
+        - code
+        - language
+    ExplainCodeResult:
+      type: object
+      properties:
+        explanation:
+          type: string
+      required:
+        - explanation
+    ChatMessage:
+      type: object
+      properties:
+        role:
+          type: string
+          enum: [user, assistant, system]
+        content:
+          type: string
+      required:
+        - role
+        - content
+    ChatRequest:
+      type: object
+      properties:
+        messages:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChatMessage"
+        code:
+          type: string
+        language:
+          type: string
+      required:
+        - messages
+    ChatResult:
+      type: object
+      properties:
+        reply:
+          type: string
+      required:
+        - reply
+    ProjectFile:
+      type: object
+      properties:
+        path:
+          type: string
+        content:
+          type: string
+        language:
+          type: string
+      required:
+        - path
+        - content
+        - language
+    GenerateProjectRequest:
+      type: object
+      properties:
+        prompt:
+          type: string
+      required:
+        - prompt
+    GenerateProjectResult:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        files:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProjectFile"
+      required:
+        - name
+        - description
+        - files

@@ -1,0 +1,125 @@
+Create a modern, AI-powered web-based code editor application similar to VS Code but simplified for beginners. The app should be called "CodePilot AI".
+
+🎯 Core Purpose:
+Build an intelligent coding assistant that helps beginners write, fix, and understand code, and allows a single developer to build full projects using AI.
+
+🧠 Key Features:
+
+1. Code Editor:
+- Use Monaco Editor (same as VS Code)
+- Syntax highlighting for HTML, CSS, JavaScript, Python
+- Auto-completion enabled
+
+2. AI Assistant Panel:
+- Sidebar chat UI (like ChatGPT)
+- User can ask:
+  - "Fix my code"
+  - "Explain this code"
+  - "Optimize this function"
+- Display responses in clean chat bubbles
+
+3. AI Code Fixer:
+- Button: "Fix Code"
+- Sends current editor code to AI API
+- Returns corrected code
+- Replace editor content with fixed version
+
+4. Code Explanation:
+- Button: "Explain Code"
+- AI explains code in simple English
+- Optional: Beginner-friendly explanation mode
+
+5. Project Generator:
+- Input: "Create a login system" or "Build a portfolio website"
+- AI generates:
+  - Full code
+  - File structure
+- Display files in sidebar
+
+6. File System:
+- Left sidebar with files
+- Create, delete, switch files
+- Multi-file editing support
+
+7. One-Developer Mode:
+- AI acts like a team
+- User can give commands like:
+  - "Add dashboard"
+  - "Create backend API"
+- AI generates structured code
+
+⚙️ Tech Stack:
+
+Frontend:
+- HTML
+- TailwindCSS (modern UI)
+- JavaScript (Vanilla or React if possible)
+
+Backend:
+- Node.js with Express
+
+Editor:
+- Monaco Editor (integrate properly)
+
+AI Integration:
+- Use API (Gemini or OpenAI)
+- Create endpoint: /api/ai
+- Handle requests:
+  - fix_code
+  - explain_code
+  - generate_project
+
+📦 UI Design:
+
+- Dark theme (black + purple/blue gradient)
+- Glassmorphism cards
+- Smooth animations
+- Responsive layout
+
+Layout:
+------------------------------------------------
+| Sidebar | Editor            | AI Chat Panel   |
+| Files   | Monaco Editor     | Chat UI         |
+------------------------------------------------
+
+✨ Extra Features:
+
+- Copy button for code
+- Download project as ZIP
+- Run HTML preview in browser
+- Error highlighting
+
+🔐 Backend Requirements:
+
+- Secure API key using environment variables
+- Create modular API routes
+- Handle errors gracefully
+
+📁 Folder Structure:
+
+/client
+  index.html
+  style.css
+  app.js
+
+/server
+  server.js
+  routes/ai.js
+
+🎯 Final Output:
+
+- Fully working project
+- Clean, readable code
+- Comments explaining important parts
+- Easy to run on Replit
+
+🚀 Bonus (if possible):
+
+- Voice command support
+- Multi-language explanations (English + Urdu)
+- Auto-save feature
+
+IMPORTANT:
+- Do not overcomplicate
+- Focus on working MVP first
+- Ensure all features are functional

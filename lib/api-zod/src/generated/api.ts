@@ -14,3 +14,71 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Send code to AI to be fixed and returns the corrected code with explanation
+ * @summary Fix code
+ */
+export const FixCodeBody = zod.object({
+  code: zod.string(),
+  language: zod.string(),
+  instruction: zod.string().optional(),
+});
+
+export const FixCodeResponse = zod.object({
+  fixedCode: zod.string(),
+  explanation: zod.string(),
+});
+
+/**
+ * Returns a clear explanation of the provided code
+ * @summary Explain code
+ */
+export const ExplainCodeBody = zod.object({
+  code: zod.string(),
+  language: zod.string(),
+  beginnerMode: zod.boolean().optional(),
+});
+
+export const ExplainCodeResponse = zod.object({
+  explanation: zod.string(),
+});
+
+/**
+ * General-purpose chat with optional code context
+ * @summary Chat with the AI assistant
+ */
+export const ChatWithAiBody = zod.object({
+  messages: zod.array(
+    zod.object({
+      role: zod.enum(["user", "assistant", "system"]),
+      content: zod.string(),
+    }),
+  ),
+  code: zod.string().optional(),
+  language: zod.string().optional(),
+});
+
+export const ChatWithAiResponse = zod.object({
+  reply: zod.string(),
+});
+
+/**
+ * Generates a multi-file project from a natural language prompt
+ * @summary Generate a project
+ */
+export const GenerateProjectBody = zod.object({
+  prompt: zod.string(),
+});
+
+export const GenerateProjectResponse = zod.object({
+  name: zod.string(),
+  description: zod.string(),
+  files: zod.array(
+    zod.object({
+      path: zod.string(),
+      content: zod.string(),
+      language: zod.string(),
+    }),
+  ),
+});

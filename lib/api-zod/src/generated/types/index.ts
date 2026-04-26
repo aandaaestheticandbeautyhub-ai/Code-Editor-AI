@@ -6,4 +6,16 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./chatMessage";
+export * from "./chatMessageRole";
+export * from "./chatRequest";
+export * from "./chatResult";
+export * from "./errorResponse";
+export * from "./explainCodeRequest";
+export * from "./explainCodeResult";
+export * from "./fixCodeRequest";
+export * from "./fixCodeResult";
+export * from "./generateProjectRequest";
+export * from "./generateProjectResult";
 export * from "./healthStatus";
+export * from "./projectFile";

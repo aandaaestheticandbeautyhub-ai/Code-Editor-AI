@@ -5,18 +5,32 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import type {
+  MutationFunction,
   QueryFunction,
   QueryKey,
+  UseMutationOptions,
+  UseMutationResult,
   UseQueryOptions,
   UseQueryResult,
 } from "@tanstack/react-query";
 
-import type { HealthStatus } from "./api.schemas";
+import type {
+  ChatRequest,
+  ChatResult,
+  ErrorResponse,
+  ExplainCodeRequest,
+  ExplainCodeResult,
+  FixCodeRequest,
+  FixCodeResult,
+  GenerateProjectRequest,
+  GenerateProjectResult,
+  HealthStatus,
+} from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
-import type { ErrorType } from "../custom-fetch";
+import type { ErrorType, BodyType } from "../custom-fetch";
 
 type AwaitedInput<T> = PromiseLike<T> | T;
 
@@ -99,3 +113,351 @@ export function useHealthCheck<
 
   return { ...query, queryKey: queryOptions.queryKey };
 }
+
+/**
+ * Send code to AI to be fixed and returns the corrected code with explanation
+ * @summary Fix code
+ */
+export const getFixCodeUrl = () => {
+  return `/api/ai/fix`;
+};
+
+export const fixCode = async (
+  fixCodeRequest: FixCodeRequest,
+  options?: RequestInit,
+): Promise<FixCodeResult> => {
+  return customFetch<FixCodeResult>(getFixCodeUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(fixCodeRequest),
+  });
+};
+
+export const getFixCodeMutationOptions = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof fixCode>>,
+    TError,
+    { data: BodyType<FixCodeRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof fixCode>>,
+  TError,
+  { data: BodyType<FixCodeRequest> },
+  TContext
+> => {
+  const mutationKey = ["fixCode"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof fixCode>>,
+    { data: BodyType<FixCodeRequest> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return fixCode(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type FixCodeMutationResult = NonNullable<
+  Awaited<ReturnType<typeof fixCode>>
+>;
+export type FixCodeMutationBody = BodyType<FixCodeRequest>;
+export type FixCodeMutationError = ErrorType<ErrorResponse>;
+
+/**
+ * @summary Fix code
+ */
+export const useFixCode = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof fixCode>>,
+    TError,
+    { data: BodyType<FixCodeRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof fixCode>>,
+  TError,
+  { data: BodyType<FixCodeRequest> },
+  TContext
+> => {
+  return useMutation(getFixCodeMutationOptions(options));
+};
+
+/**
+ * Returns a clear explanation of the provided code
+ * @summary Explain code
+ */
+export const getExplainCodeUrl = () => {
+  return `/api/ai/explain`;
+};
+
+export const explainCode = async (
+  explainCodeRequest: ExplainCodeRequest,
+  options?: RequestInit,
+): Promise<ExplainCodeResult> => {
+  return customFetch<ExplainCodeResult>(getExplainCodeUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(explainCodeRequest),
+  });
+};
+
+export const getExplainCodeMutationOptions = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof explainCode>>,
+    TError,
+    { data: BodyType<ExplainCodeRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof explainCode>>,
+  TError,
+  { data: BodyType<ExplainCodeRequest> },
+  TContext
+> => {
+  const mutationKey = ["explainCode"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof explainCode>>,
+    { data: BodyType<ExplainCodeRequest> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return explainCode(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type ExplainCodeMutationResult = NonNullable<
+  Awaited<ReturnType<typeof explainCode>>
+>;
+export type ExplainCodeMutationBody = BodyType<ExplainCodeRequest>;
+export type ExplainCodeMutationError = ErrorType<ErrorResponse>;
+
+/**
+ * @summary Explain code
+ */
+export const useExplainCode = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof explainCode>>,
+    TError,
+    { data: BodyType<ExplainCodeRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof explainCode>>,
+  TError,
+  { data: BodyType<ExplainCodeRequest> },
+  TContext
+> => {
+  return useMutation(getExplainCodeMutationOptions(options));
+};
+
+/**
+ * General-purpose chat with optional code context
+ * @summary Chat with the AI assistant
+ */
+export const getChatWithAiUrl = () => {
+  return `/api/ai/chat`;
+};
+
+export const chatWithAi = async (
+  chatRequest: ChatRequest,
+  options?: RequestInit,
+): Promise<ChatResult> => {
+  return customFetch<ChatResult>(getChatWithAiUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(chatRequest),
+  });
+};
+
+export const getChatWithAiMutationOptions = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof chatWithAi>>,
+    TError,
+    { data: BodyType<ChatRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof chatWithAi>>,
+  TError,
+  { data: BodyType<ChatRequest> },
+  TContext
+> => {
+  const mutationKey = ["chatWithAi"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof chatWithAi>>,
+    { data: BodyType<ChatRequest> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return chatWithAi(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type ChatWithAiMutationResult = NonNullable<
+  Awaited<ReturnType<typeof chatWithAi>>
+>;
+export type ChatWithAiMutationBody = BodyType<ChatRequest>;
+export type ChatWithAiMutationError = ErrorType<ErrorResponse>;
+
+/**
+ * @summary Chat with the AI assistant
+ */
+export const useChatWithAi = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof chatWithAi>>,
+    TError,
+    { data: BodyType<ChatRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof chatWithAi>>,
+  TError,
+  { data: BodyType<ChatRequest> },
+  TContext
+> => {
+  return useMutation(getChatWithAiMutationOptions(options));
+};
+
+/**
+ * Generates a multi-file project from a natural language prompt
+ * @summary Generate a project
+ */
+export const getGenerateProjectUrl = () => {
+  return `/api/ai/generate-project`;
+};
+
+export const generateProject = async (
+  generateProjectRequest: GenerateProjectRequest,
+  options?: RequestInit,
+): Promise<GenerateProjectResult> => {
+  return customFetch<GenerateProjectResult>(getGenerateProjectUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(generateProjectRequest),
+  });
+};
+
+export const getGenerateProjectMutationOptions = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof generateProject>>,
+    TError,
+    { data: BodyType<GenerateProjectRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof generateProject>>,
+  TError,
+  { data: BodyType<GenerateProjectRequest> },
+  TContext
+> => {
+  const mutationKey = ["generateProject"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof generateProject>>,
+    { data: BodyType<GenerateProjectRequest> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return generateProject(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type GenerateProjectMutationResult = NonNullable<
+  Awaited<ReturnType<typeof generateProject>>
+>;
+export type GenerateProjectMutationBody = BodyType<GenerateProjectRequest>;
+export type GenerateProjectMutationError = ErrorType<ErrorResponse>;
+
+/**
+ * @summary Generate a project
+ */
+export const useGenerateProject = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof generateProject>>,
+    TError,
+    { data: BodyType<GenerateProjectRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof generateProject>>,
+  TError,
+  { data: BodyType<GenerateProjectRequest> },
+  TContext
+> => {
+  return useMutation(getGenerateProjectMutationOptions(options));
+};
